@@ -1,0 +1,235 @@
+PROJECT VERIFICATION REPORT
+============================================================
+
+Project
+One HPV Dose Earlier or Two Later?
+Modeling Cancer Onset Over 40 Years
+
+Author
+Zion Harris
+
+Institution
+Rutgers University–Camden
+
+Program
+Computational and Integrative Biology
+
+Course
+Practical AI, Fall 2026
+
+Verification Date
+December 21, 2026
+
+
+1. DEVELOPMENT ENVIRONMENT
+============================================================
+
+Operating System       macOS Ventura 13.7.8
+Processor              Intel Core i5-7600K
+Architecture           x86_64
+Python                 3.12.16
+PyTorch                2.2.2
+NumPy                  1.26.4
+Pandas                 2.2.3
+SciPy                  1.17.0
+Scikit-learn           1.8.0
+Matplotlib             3.10.8
+ONNX                   1.17.0
+ONNX Runtime           1.21.0
+Ruff                   0.17.8
+mypy                   2.5.0
+
+
+2. AUTOMATED VERIFICATION SUMMARY
+============================================================
+
+Verification command
+
+python verify_project.py
+
+Component                              Status
+------------------------------------------------------------
+Ruff code quality                      PASS
+mypy static type checking              PASS
+PyTorch polynomial replication         PASS
+PyTorch neural network training        PASS
+Unit testing                           PASS
+Jupyter notebook execution             PASS
+
+
+3. SOFTWARE QUALITY
+============================================================
+
+Ruff
+
+All checks passed.
+
+mypy
+
+Success: no issues found in 20 source files.
+
+The complete verification procedure includes the Python
+modules, unit tests, verification script and extracted
+notebook code cells.
+
+
+4. MATHEMATICAL SIMULATION VALIDATION
+============================================================
+
+Primary simulation scenarios           65
+Training scenarios                     40
+Validation scenarios                   10
+Testing scenarios                      15
+Annual observations                    2,665
+
+Vaccination timing simulations         10
+Robustness simulations                 4
+Mathematical symmetry controls         2
+
+Total simulation scenarios             81
+
+Simulation duration                    40 years
+Maximum primary mass discrepancy       1.94e-15
+Mass conservation tolerance            1.00e-09
+
+Population accounting validation       PASS
+Dataset partition validation           PASS
+Input validation                       PASS
+Output validation                      PASS
+
+
+5. PYTORCH POLYNOMIAL REPLICATION
+============================================================
+
+Model                                  Polynomial regression
+Polynomial degree                      4
+Input features                         2
+Expanded polynomial features           14
+Scenarios evaluated                    65
+
+Maximum absolute difference            6.661338147750939e-16
+Acceptance tolerance                   1.0e-10
+
+Verification result                    PASS
+
+The independent PyTorch least-squares implementation
+reproduced the original polynomial regression predictions
+within the specified numerical tolerance.
+
+
+6. PYTORCH NEURAL NETWORK
+============================================================
+
+Architecture                           Feedforward neural network
+Input neurons                          2
+Hidden layers                          1
+Selected hidden neurons                8
+Output neurons                         1
+Activation function                    Tanh
+Optimizer                              Adam
+Learning rate                          0.015
+Training epochs                        500
+Batch size                             40
+
+Random seeds                           1729, 1730, 1731
+Training experiment records            18
+Unique configurations including seed   15
+
+Mean validation MAE                    0.00007275
+Validation MAE standard deviation      0.00002796
+
+Training result                        PASS
+
+
+7. ONNX MODEL VERIFICATION
+============================================================
+
+Polynomial model                       onset.onnx
+Neural network model                   challenger.onnx
+
+Neural network maximum difference      0.0
+Neural network acceptance tolerance    1.0e-06
+
+Polynomial ONNX conformance            PASS
+Neural network ONNX conformance        PASS
+
+Both serialized models satisfied their respective
+numerical conformance checks.
+
+
+8. FINAL MODEL PERFORMANCE
+============================================================
+
+Selected model                         Polynomial regression
+Polynomial degree                      4
+
+Validation MAE                         0.00003938
+Test MAE                               0.00007895
+Test MSE                               7.64227e-09
+Maximum test absolute error            0.00012997
+
+Correct held-out comparisons           3/3
+Targeted robustness comparisons        2/2
+
+MAE improvement over interpolation     11.4%
+
+The selected surrogate satisfied the established numerical
+performance criteria within the evaluated simulation domain.
+
+
+9. UNIT TESTING
+============================================================
+
+Test command
+
+python -m unittest discover -s tests -v
+
+Total tests                            15
+Passed                                 15
+Failed                                 0
+Errors                                 0
+Skipped                                0
+
+Unit testing result                    PASS
+
+Unit tests evaluated dataset integrity, mathematical
+consistency, model inference, numerical conformance,
+input validation and experimental reproducibility.
+
+
+10. NOTEBOOK EXECUTION
+============================================================
+
+Primary notebook
+notebooks/HPV.ipynb
+
+Verification method
+Jupyter nbconvert
+
+Executed code cells                    10
+Embedded figures                       3
+Execution errors                       0
+
+Notebook execution result              PASS
+
+
+11. VERIFICATION SCOPE
+============================================================
+
+The automated verification suite establishes computational
+consistency, software quality and numerical reproducibility
+within the evaluated environment.
+
+The mathematical simulations use illustrative biological
+parameters. Successful software verification does not
+establish clinical validity, vaccine effectiveness or
+population-level predictive accuracy.
+
+Additional empirical calibration and external validation
+are required before clinical or public health applications.
+
+
+12. OVERALL VERIFICATION STATUS
+============================================================
+
+ALL SIX AUTOMATED VERIFICATION STAGES PASSED.

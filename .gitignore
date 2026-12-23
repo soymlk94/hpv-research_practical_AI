@@ -163,3 +163,41 @@ cython_debug/
 #  and can be added to the global gitignore or merged into this file.  For a more nuclear
 #  option (not recommended) you can uncomment the following to ignore the entire idea folder.
 #.idea/
+
+# Additional HPV research project exclusions
+.venv/
+__pycache__/
+*.pyc
+.mypy_cache/
+.ruff_cache/
+.ipynb_checkpoints/
+data/runs/
+build/
+dist/
+*.egg-info/
+.DS_Store
+
+results/previous/
+results/checks.txt
+
+# Personal grading checklist
+RUBRIC.md
+
+# Local project archives
+*.zip
+
+# Local development artifacts
+*.egg-info/
+__pycache__/
+.mypy_cache/
+.ruff_cache/
+
+# macOS system files
+.DS_Store
+
+# Local verification artifacts
+results/HPV_checked.ipynb
+results/local_tests.txt
+results/checks.txt
+results/previous/
+
